@@ -1,0 +1,40 @@
+spring:
+  application:
+    name: redis-patterns-demo
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      timeout: 2000ms
+
+redis:
+  patterns:
+    cache:
+      namespace: demo-cache
+
+server:
+  port: 8081
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+
+logging:
+  level:
+    com.dubin.sample: DEBUG
+
+---
+spring:
+  config:
+    activate:
+      on-profile: docker
+  data:
+    redis:
+      host: redis
+      port: 6379
